@@ -46,8 +46,9 @@ export function useCountries() {
 	useEffect(() => {
 		const fetchCountries = async () => {
 			try {
+				const baseUrl = import.meta.env.BASE_URL;
 				const response = await axios.get<ApiCountry[]>(
-					'https://restcountries.com/v3.1/all?fields=cca3,continents,languages,currencies,area,population,flags',
+					`${baseUrl}countries.json`,
 				);
 
 				const apiCountries = response.data;

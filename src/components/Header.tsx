@@ -1,5 +1,5 @@
-import { ThemeToggle } from './ThemeToggle';
 import logo from '../assets/logo.png';
+import { ThemeToggle } from './ThemeToggle';
 
 /**
  * Componente de cabeçalho da aplicação.
