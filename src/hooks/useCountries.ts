@@ -21,7 +21,7 @@ export function useCountries() {
   useEffect(() => {
     const fetchCountries = async () => {
       try {
-        const baseUrl = import.meta.env.BASE_URL;
+        const baseUrl = (import.meta.env.BASE_URL || '/').replace(/([^/])$/,'$1/');
         const response = await fetch(`${baseUrl}countries.json`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const apiCountries = (await response.json()) as Array<{
