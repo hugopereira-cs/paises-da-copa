@@ -12,6 +12,10 @@ import {
  * `public/countries.json`. O hook mescla os dados estáticos (id, name, code) com as
  * informações adicionais obtidas do JSON (bandeira, continente, idiomas, moedas,
  * área e população).
+ *
+ * @returns {{ data: Country[]; loading: boolean; error: string | null }}
+ *          Um objeto contendo a lista de países, o estado de carregamento e
+ *          uma mensagem de erro, se houver.
  */
 export function useCountries() {
   const [data, setData] = useState<Country[]>(localCountries);
