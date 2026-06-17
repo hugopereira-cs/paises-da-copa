@@ -1,7 +1,8 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+// Resolve __filename and __dirname in ESM
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -20,13 +21,12 @@ const CCA3_LIST = [
   'SEN', 'SWE', 'CHE', 'TUN', 'TUR', 'URY', 'UZB',
 ];
 
-// A API aceita até 20 códigos por requisição no endpoint /alpha — usamos /all com filtro local.
+// The API returns many fields; we request only the needed ones.
 const FIELDS = 'cca3,flags,continents,languages,currencies,area,population';
 const API_URL = `https://restcountries.com/v3.1/all?fields=${FIELDS}`;
 
 async function main() {
   console.log('Buscando dados da RestCountries API v3.1...');
-
   const res = await fetch(API_URL);
 
   if (!res.ok) {
@@ -48,12 +48,10 @@ async function main() {
     console.warn(`⚠️  Códigos não encontrados na API: ${missing.join(', ')}`);
   }
 
-  // Garantir que o schema seja exatamente o que o useCountries.ts espera (interface ApiCountry)
+  // Shape the data exactly as expected by useCountries hook
   const output = filtered.map((c) => ({
     cca3: c.cca3,
-    flags: {
-      svg: c.flags?.svg ?? '',
-    },
+    flags: { svg: c.flags?.svg ?? '' },
     continents: c.continents ?? [],
     languages: c.languages ?? {},
     currencies: Object.fromEntries(
@@ -69,7 +67,6 @@ async function main() {
   const targetPath = path.join(__dirname, '../public/countries.json');
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   fs.writeFileSync(targetPath, JSON.stringify(output, null, 2), 'utf-8');
-
   console.log(`✅ public/countries.json gerado com ${output.length} países.`);
 }
 
