@@ -7,7 +7,7 @@ Uma SPA (Single Page Application) moderna e responsiva dedicada a apresentar inf
 - 🌍 **Exploração Completa**: Visualize todos os 48 países participantes em uma grade organizada e visualmente atraente.
 - 🌓 **Modo Escuro & Claro**: Suporte completo a temas com persistência no `localStorage` e detecção automática da preferência do sistema.
 - 🇧🇷 **Internacionalização (i18n)**: Tradução dinâmica de nomes de continentes, idiomas e moedas para Português (pt-BR) utilizando a API nativa `Intl` do navegador.
-- 📊 **Detalhes Técnicos**: Modal interativo com dados em tempo real consumidos da API, incluindo população, área, moedas e idiomas.
+- 📊 **Detalhes Técnicos**: Modal interativo com dados carregados a partir do arquivo estático `public/countries.json`, incluindo população, área, moedas e idiomas.
 - ✨ **Experiência Fluida**: Animações de mola (`spring`) e transições suaves garantidas pelo Framer Motion.
 - ♿ **Acessibilidade (a11y)**: Foco rigoroso em acessibilidade, incluindo gerenciamento de foco em modais, atributos ARIA e navegação nativa via teclado.
 - 📱 **Design Responsivo**: Layout mobile-first que se adapta perfeitamente a qualquer tamanho de tela.
@@ -17,7 +17,7 @@ Uma SPA (Single Page Application) moderna e responsiva dedicada a apresentar inf
 - **React 19**: Aproveitando as últimas melhorias da biblioteca para uma performance superior.
 - **Tailwind CSS 4**: Estilização moderna utilizando a nova engine de alto desempenho e variáveis CSS nativas (`@theme`).
 - **Vite**: Ferramenta de build ultra-rápida para um fluxo de desenvolvimento ágil.
-- **Axios**: Cliente HTTP para consumo eficiente da [Rest Countries API](https://restcountries.com/).
+- **Fetch API**: Utiliza o método nativo `fetch` para carregar o JSON estático dos países.
 - **Framer Motion**: Biblioteca poderosa para animações declarativas e interações de UI.
 - **Lucide React**: Conjunto de ícones minimalistas e consistentes.
 - **TypeScript**: Tipagem estrita em todo o projeto para evitar erros em tempo de execução e melhorar a DX.
