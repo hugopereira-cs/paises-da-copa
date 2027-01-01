@@ -11,28 +11,42 @@ interface CountryModalProps {
 }
 
 /**
- * Componente de modal animado que exibe informações detalhadas de um país.
+ * Componente de modal editorial animado que exibe informações detalhadas de um país.
  * @param props - Propriedades do componente.
  */
 export function CountryModal({ country, onClose }: CountryModalProps) {
 	const closeButtonRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
-		if (country) {
-			const timer = setTimeout(() => {
-				closeButtonRef.current?.focus();
-			}, 100);
-			return () => clearTimeout(timer);
-		}
-	}, [country]);
+		if (!country) return;
 
-	if (!country) return null;
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+
+		const timer = setTimeout(() => {
+			closeButtonRef.current?.focus();
+		}, 100);
+
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') {
+				onClose();
+			}
+		};
+
+		window.addEventListener('keydown', handleKeyDown);
+
+		return () => {
+			clearTimeout(timer);
+			document.body.style.overflow = previousOverflow;
+			window.removeEventListener('keydown', handleKeyDown);
+		};
+	}, [country, onClose]);
 
 	return (
 		<AnimatePresence>
 			{country && (
 				<div
-					className="fixed inset-0 z-50 flex items-center justify-center p-4"
+					className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
 					role="dialog"
 					aria-modal="true"
 					aria-labelledby="modal-title"
@@ -41,66 +55,80 @@ export function CountryModal({ country, onClose }: CountryModalProps) {
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
+						transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
 						onClick={onClose}
-						className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+						className="absolute inset-0 bg-scrim backdrop-blur-[6px]"
 					/>
 
 					<motion.div
-						initial={{ scale: 0.9, opacity: 0, y: 20 }}
+						initial={{ scale: 0.96, opacity: 0, y: 12 }}
 						animate={{ scale: 1, opacity: 1, y: 0 }}
-						exit={{ scale: 0.9, opacity: 0, y: 20 }}
-						transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-						className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-app-border bg-app-bg shadow-2xl"
+						exit={{ scale: 0.96, opacity: 0, y: 12 }}
+						transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+						className="relative max-h-[90dvh] w-full max-w-[560px] overflow-y-auto rounded-[18px] border border-border bg-surface shadow-[0_24px_64px_rgba(10,18,14,0.24)]"
 					>
 						<button
 							ref={closeButtonRef}
 							type="button"
 							onClick={onClose}
 							aria-label="Fechar modal"
-							className="absolute right-4 top-4 z-10 rounded-full bg-black/20 p-2 text-white transition-colors hover:bg-black/40 focus:outline-none focus:ring-2 focus:ring-white"
+							className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-ink transition-[background-color,border-color] duration-150 ease-out hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
 						>
-							<X size={20} />
+							<X size={18} />
 						</button>
 
-						<div className="h-48 w-full overflow-hidden border-b border-app-border">
-							<img
-								src={country.flag}
-								alt={`Bandeira do ${country.name}`}
-								className="h-full w-full object-cover"
-							/>
+						<div className="flex items-center justify-center border-b border-border bg-surface-subtle px-4 py-5 sm:px-6 sm:py-7">
+							<div className="inline-flex items-center justify-center overflow-hidden rounded-[8px] border border-flag-border bg-surface shadow-[0_8px_24px_rgba(10,18,14,0.08)]">
+								{country.flag && (
+									<img
+										src={country.flag}
+										alt={`Bandeira de ${country.name}`}
+										className="block h-[124px] w-auto max-w-full object-contain sm:h-[156px]"
+									/>
+								)}
+							</div>
 						</div>
 
-						<div className="p-6">
-							<h2
-								id="modal-title"
-								className="mb-6 text-3xl font-black tracking-tight text-app-primary"
-							>
-								{country.name}
-							</h2>
+						<div className="p-5 sm:px-7 sm:py-6">
+							<div className="mb-4 flex items-baseline justify-between gap-4">
+								<h2
+									id="modal-title"
+									className="font-display text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-ink"
+								>
+									{country.name}
+								</h2>
+								<span className="shrink-0 font-display text-[13px] font-semibold tracking-[0.06em] text-accent">
+									{country.code}
+								</span>
+							</div>
 
-							<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
 								<InfoItem
-									icon={<Globe size={18} className="text-blue-500" />}
+									icon={<Globe size={15} />}
 									label="Continente"
 									value={country.continent}
 								/>
 								<InfoItem
-									icon={<Users size={18} className="text-green-500" />}
+									icon={<Users size={15} />}
 									label="População"
 									value={country.population?.toLocaleString('pt-BR')}
 								/>
 								<InfoItem
-									icon={<Maximize size={18} className="text-orange-500" />}
+									icon={<Maximize size={15} />}
 									label="Área"
-									value={`${country.area?.toLocaleString('pt-BR')} km²`}
+									value={
+										country.area !== undefined
+											? `${country.area.toLocaleString('pt-BR')} km²`
+											: undefined
+									}
 								/>
 								<InfoItem
-									icon={<Coins size={18} className="text-yellow-500" />}
+									icon={<Coins size={15} />}
 									label="Moeda"
 									value={country.currencies?.join(', ')}
 								/>
 								<InfoItem
-									icon={<MapPin size={18} className="text-red-500" />}
+									icon={<MapPin size={15} />}
 									label="Idiomas"
 									value={country.languages?.join(', ')}
 									fullWidth
@@ -115,7 +143,7 @@ export function CountryModal({ country, onClose }: CountryModalProps) {
 }
 
 interface InfoItemProps {
-	/** Ícone a ser exibido ao lado da informação */
+	/** Ícone a ser exibido ao lado do rótulo */
 	icon: React.ReactNode;
 	/** Rótulo da informação */
 	label: string;
@@ -126,20 +154,22 @@ interface InfoItemProps {
 }
 
 /**
- * Componente auxiliar para exibir um par ícone/valor dentro do modal.
+ * Componente auxiliar para exibir um campo editorial separado por divisória fina dentro do modal.
  */
 function InfoItem({ icon, label, value, fullWidth }: InfoItemProps) {
 	return (
 		<div
-			className={`flex items-start gap-3 p-3 rounded-lg bg-app-bg/50 border border-app-border/50 ${fullWidth ? 'sm:col-span-2' : ''}`}
+			className={`flex flex-col gap-1 border-t border-border py-4 ${fullWidth ? 'sm:col-span-2' : ''}`}
 		>
-			<div className="mt-1">{icon}</div>
-			<div>
-				<p className="text-[10px] font-bold uppercase tracking-wider text-app-primary opacity-50">
+			<div className="flex items-center gap-2 text-ink-muted">
+				<span className="shrink-0 text-accent">{icon}</span>
+				<span className="font-sans text-[13px] font-medium leading-[1.3]">
 					{label}
-				</p>
-				<p className="font-semibold text-app-primary">{value || 'N/A'}</p>
+				</span>
 			</div>
+			<p className="font-sans text-[16px] font-semibold leading-[1.45] text-ink tabular-nums">
+				{value || 'N/A'}
+			</p>
 		</div>
 	);
 }

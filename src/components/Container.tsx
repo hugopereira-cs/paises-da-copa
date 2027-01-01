@@ -6,12 +6,12 @@ interface ContainerProps {
 }
 
 /**
- * Componente de layout principal que define a moldura da aplicação.
+ * Componente de layout principal que estrutura a página de ponta a ponta.
  * @param props - Propriedades do componente.
  */
 export function Container({ children }: ContainerProps) {
 	return (
-		<div className="flex w-full flex-1 flex-col border border-app-border rounded-lg bg-app-bg text-app-primary shadow-xl">
+		<div className="flex min-h-screen w-full flex-col bg-ground text-ink">
 			{children}
 		</div>
 	);
