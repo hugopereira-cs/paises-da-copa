@@ -8,7 +8,7 @@ interface CountryCardProps {
 }
 
 /**
- * Componente que exibe um resumo do país em formato de card interativo.
+ * Componente que exibe um resumo editorial do país em formato de card interativo.
  * @param props - Propriedades do componente.
  */
 export function CountryCard({ country, onClick }: CountryCardProps) {
@@ -17,16 +17,28 @@ export function CountryCard({ country, onClick }: CountryCardProps) {
 			type="button"
 			onClick={() => onClick(country)}
 			aria-haspopup="dialog"
-			className="group cursor-pointer rounded-lg border border-app-border bg-app-bg/50 p-4 transition-all duration-300 hover:scale-105 hover:bg-app-bg hover:shadow-lg active:scale-95 w-full max-w-[200px]"
+			className="group flex w-full cursor-pointer flex-col rounded-[12px] border border-border bg-surface p-2.5 text-left transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-[3px] hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ground active:translate-y-0 md:p-3"
 		>
-			<div className="mb-3 overflow-hidden rounded-md border border-app-border">
-				<img
-					src={country.flag}
-					alt={`Bandeira do ${country.name}`}
-					className="h-32 w-full object-cover transition-transform duration-500 group-hover:scale-110"
-				/>
+			<div className="aspect-[3/2] w-full overflow-hidden rounded-[8px] border border-flag-border bg-surface-subtle">
+				{country.flag && (
+					<img
+						src={country.flag}
+						alt={`Bandeira de ${country.name}`}
+						loading="lazy"
+						className="block h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
+					/>
+				)}
 			</div>
-			<h3 className="text-center font-bold text-app-primary">{country.name}</h3>
+			<div className="mt-2.5 flex flex-col gap-0.5 px-0.5 md:mt-3">
+				<h3 className="font-sans text-[16px] font-semibold leading-[1.3] text-ink">
+					{country.name}
+				</h3>
+				{country.continent && (
+					<p className="font-sans text-[13px] font-medium leading-[1.4] text-ink-muted">
+						{country.continent}
+					</p>
+				)}
+			</div>
 		</button>
 	);
 }

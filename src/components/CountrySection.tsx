@@ -17,15 +17,15 @@ export function CountrySection() {
 
 	if (loading) {
 		return (
-			<div className="flex flex-1 items-center justify-center p-10">
-				<div className="h-12 w-12 animate-spin rounded-full border-4 border-app-primary border-t-transparent" />
+			<div className="flex flex-1 items-center justify-center py-20">
+				<div className="h-10 w-10 animate-spin rounded-full border-[3px] border-border border-t-accent" />
 			</div>
 		);
 	}
 
 	if (error) {
 		return (
-			<div className="flex flex-1 items-center justify-center p-10 text-red-500">
+			<div className="flex flex-1 items-center justify-center py-20 text-[16px] text-red-600 dark:text-red-400">
 				<p>{error}</p>
 			</div>
 		);
@@ -33,7 +33,10 @@ export function CountrySection() {
 
 	return (
 		<>
-			<section className="mx-auto grid max-w-350 grid-cols-1 justify-items-center gap-6 p-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+			<section
+				aria-label="Lista de países participantes"
+				className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 xl:grid-cols-5"
+			>
 				{countries.map((country) => (
 					<CountryCard
 						key={country.id}

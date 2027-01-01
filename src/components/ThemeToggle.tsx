@@ -26,14 +26,12 @@ export function ThemeToggle() {
 		<button
 			type="button"
 			onClick={toggleTheme}
-			className="cursor-pointer transition-all duration-300 hover:opacity-80 text-app-primary p-2"
-			aria-label={theme === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'}
+			className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-ink transition-[background-color,border-color,color] duration-200 ease-out hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+			aria-label={
+				theme === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'
+			}
 		>
-			{theme === 'light' ? (
-				<Moon className="h-6 w-6" />
-			) : (
-				<Sun className="h-6 w-6" />
-			)}
+			{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
 		</button>
 	);
 }
