@@ -12,6 +12,7 @@
 	--color-scrim: var(--scrim);
 	--color-accent: var(--accent);
 	--color-accent-soft: var(--accent-soft);
+	--color-danger: var(--danger);
 
 	--font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 	--font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -29,6 +30,7 @@
 	--scrim: rgba(12, 20, 16, 0.56);
 	--accent: #0e6239;
 	--accent-soft: rgba(14, 98, 57, 0.08);
+	--danger: #b91c1c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -44,6 +46,7 @@
 		--scrim: rgba(4, 8, 6, 0.78);
 		--accent: #34d382;
 		--accent-soft: rgba(52, 211, 130, 0.12);
+		--danger: #f87171;
 	}
 }
 
@@ -59,6 +62,7 @@
 	--scrim: rgba(4, 8, 6, 0.78);
 	--accent: #34d382;
 	--accent-soft: rgba(52, 211, 130, 0.12);
+	--danger: #f87171;
 }
 
 [data-theme="light"] {
@@ -73,6 +77,7 @@
 	--scrim: rgba(12, 20, 16, 0.56);
 	--accent: #0e6239;
 	--accent-soft: rgba(14, 98, 57, 0.08);
+	--danger: #b91c1c;
 }
 
 * {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useCountries } from '../hooks/useCountries';
 import type { Country } from '../types/country';
 import { CountryCard } from './CountryCard';
@@ -11,21 +11,31 @@ export function CountrySection() {
 	const { data: countries, loading, error } = useCountries();
 	const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
 
-	const handleCountryClick = (country: Country) => {
+	const handleCountryClick = useCallback((country: Country) => {
 		setSelectedCountry(country);
-	};
+	}, []);
+
+	const handleCloseModal = useCallback(() => {
+		setSelectedCountry(null);
+	}, []);
 
 	if (loading) {
 		return (
-			<div className="flex flex-1 items-center justify-center py-20">
+			<output
+				aria-label="Carregando países"
+				className="flex flex-1 items-center justify-center py-20"
+			>
 				<div className="h-10 w-10 animate-spin rounded-full border-[3px] border-border border-t-accent" />
-			</div>
+			</output>
 		);
 	}
 
 	if (error) {
 		return (
-			<div className="flex flex-1 items-center justify-center py-20 text-[16px] text-red-600 dark:text-red-400">
+			<div
+				role="alert"
+				className="flex flex-1 items-center justify-center py-20 text-[16px] text-danger"
+			>
 				<p>{error}</p>
 			</div>
 		);
@@ -46,10 +56,7 @@ export function CountrySection() {
 				))}
 			</section>
 
-			<CountryModal
-				country={selectedCountry}
-				onClose={() => setSelectedCountry(null)}
-			/>
+			<CountryModal country={selectedCountry} onClose={handleCloseModal} />
 		</>
 	);
 }
