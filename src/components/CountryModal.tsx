@@ -20,6 +20,10 @@ export function CountryModal({ country, onClose }: CountryModalProps) {
 	useEffect(() => {
 		if (!country) return;
 
+		const previouslyFocused =
+			document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null;
 		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
 
@@ -39,6 +43,7 @@ export function CountryModal({ country, onClose }: CountryModalProps) {
 			clearTimeout(timer);
 			document.body.style.overflow = previousOverflow;
 			window.removeEventListener('keydown', handleKeyDown);
+			previouslyFocused?.focus();
 		};
 	}, [country, onClose]);
 
@@ -52,6 +57,7 @@ export function CountryModal({ country, onClose }: CountryModalProps) {
 					aria-labelledby="modal-title"
 				>
 					<motion.div
+						data-testid="modal-backdrop"
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
@@ -157,6 +163,8 @@ interface InfoItemProps {
  * Componente auxiliar para exibir um campo editorial separado por divisória fina dentro do modal.
  */
 function InfoItem({ icon, label, value, fullWidth }: InfoItemProps) {
+	const displayValue = value !== undefined && value !== '' ? value : 'N/A';
+
 	return (
 		<div
 			className={`flex flex-col gap-1 border-t border-border py-4 ${fullWidth ? 'sm:col-span-2' : ''}`}
@@ -168,7 +176,7 @@ function InfoItem({ icon, label, value, fullWidth }: InfoItemProps) {
 				</span>
 			</div>
 			<p className="font-sans text-[16px] font-semibold leading-[1.45] text-ink tabular-nums">
-				{value || 'N/A'}
+				{displayValue}
 			</p>
 		</div>
 	);

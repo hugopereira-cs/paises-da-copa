@@ -1,21 +1,36 @@
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
+function getInitialTheme(): 'light' | 'dark' {
+	try {
+		const saved = localStorage.getItem('theme');
+		if (saved === 'light' || saved === 'dark') return saved;
+	} catch {
+		// Ignora falhas de acesso ao localStorage (ex.: modo privado restrito)
+	}
+
+	if (typeof window.matchMedia === 'function') {
+		return window.matchMedia('(prefers-color-scheme: dark)').matches
+			? 'dark'
+			: 'light';
+	}
+
+	return 'light';
+}
+
 /**
  * Componente para alternar entre modo claro e escuro.
  */
 export function ThemeToggle() {
-	const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-		const saved = localStorage.getItem('theme');
-		if (saved === 'light' || saved === 'dark') return saved;
-		return window.matchMedia('(prefers-color-scheme: dark)').matches
-			? 'dark'
-			: 'light';
-	});
+	const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
 
 	useEffect(() => {
 		document.documentElement.setAttribute('data-theme', theme);
-		localStorage.setItem('theme', theme);
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {
+			// Ignora falhas de escrita no localStorage
+		}
 	}, [theme]);
 
 	const toggleTheme = () => {
